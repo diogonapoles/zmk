@@ -1,0 +1,10 @@
+if(CONFIG_ZMK_DISPLAY AND CONFIG_CORNE_CHEATSHEET)
+  zephyr_library_include_directories(${CMAKE_SOURCE_DIR}/include)
+  zephyr_library_sources(panel.c render.c glyphs.c)
+
+  if(NOT CONFIG_ZMK_SPLIT OR CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
+    zephyr_library_sources(screen_central.c)
+  else()
+    zephyr_library_sources(screen_peripheral.c)
+  endif()
+endif()
