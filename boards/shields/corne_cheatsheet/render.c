@@ -140,6 +140,9 @@ static void keys(uint8_t *panel, const char *const rows[3], int cols, int x0, in
 static void grid_page(uint8_t *panel, const struct central_view *view) {
     static const char *const num_left[] = {"12345", "     ", "     "};
     static const char *const num_right[] = {("67890" ICON_BSPC), "-=[]\\`", "_+{}| "};
+    /* What Shift turns the number layer into. The bottom row is already shifted symbols. */
+    static const char *const sym_left[] = {"!@#$%", "     ", "     "};
+    static const char *const sym_right[] = {("^&*()" ICON_BSPC), "_+{}|~", "_+{}| "};
     static const char *const fn_left[] = {"     ", (ICON_VOLDN ICON_VOLUP ICON_MUTE "  "), "     "};
     static const char *const fn_right[] = {
         ICON_HOME ICON_PGDN ICON_PGUP ICON_END ICON_UP ICON_DEL,
@@ -148,9 +151,12 @@ static void grid_page(uint8_t *panel, const struct central_view *view) {
     };
     const bool num = view->layer == LAYER_NUM;
 
-    keys(panel, num ? num_left : fn_left, 5, 2, 13, 2, 34);
+    const char *const *left = !num ? fn_left : view->shift ? sym_left : num_left;
+    const char *const *right = !num ? fn_right : view->shift ? sym_right : num_right;
+
+    keys(panel, left, 5, 2, 13, 2, 34);
     fill(panel, 8, 80, 52, 1, true);
-    keys(panel, num ? num_right : fn_right, 6, 1, 11, 1, 88);
+    keys(panel, right, 6, 1, 11, 1, 88);
     modifiers(panel, view);
 }
 
